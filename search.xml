@@ -4,6 +4,19 @@
   
     
     <entry>
+      <title>知境实验室 · 虚拟仿真实验平台</title>
+      <link href="/2026/12/30/zhijing-lab/"/>
+      <url>/2026/12/30/zhijing-lab/</url>
+      
+        <content type="html"><![CDATA[<p>我把 <strong>100 个交互实验</strong>放进了浏览器。先试试这套三维光具座，看看凸透镜成的像为什么会从光屏上消失。</p><p>在「知境实验室」里，你还可以改变卫星的轨道高度、控制机械臂，或者给一张灰度图调对比度。每次改变参数，都可以把读数留下来，和上一次的结果放在一起比较。</p><p><strong><a href="/zhijing/">进入知境实验室</a></strong>　·　<a href="/zhijing/#/labs">浏览全部 100 个实验</a></p><p>第一次体验时，点「登录 &#x2F; 注册」，选择「学生」再点「登录」即可，无需密码。下面两个实验都可以直接打开。</p><h2 id="光屏上的箭头去了哪里？"><a href="#光屏上的箭头去了哪里？" class="headerlink" title="光屏上的箭头去了哪里？"></a>光屏上的箭头去了哪里？</h2><p>把发光箭头从离凸透镜 30 cm 的地方移到 15 cm，重新对焦，光屏上的像变大了。再把距离缩短到 7 cm，怎么移动光屏也找不到清晰的像。刚才那个像去了哪里？</p><p>打开<a href="/zhijing/#/labs/optics">凸透镜成像实验</a>，点「开始实验」。这套用 Unity WebGL 制作的光具座上，透镜的焦距固定为 10 cm。拖动场景可以换个角度看光路，滑动下方的「光屏距离」可以前后移动光屏。</p><p>先把物距设为 30 cm，试着让屏上的箭头变清晰。再点「辅助对焦」核对位置，点「记录本组数据」。依次换到 20 cm 和 15 cm，重复这两个动作。</p><table><thead><tr><th>物距</th><th>对焦后的像距</th><th>光屏上的像</th></tr></thead><tbody><tr><td>30 cm</td><td>15 cm</td><td>倒立、缩小</td></tr><tr><td>20 cm</td><td>20 cm</td><td>倒立、等大</td></tr><tr><td>15 cm</td><td>30 cm</td><td>倒立、放大</td></tr></tbody></table><p>对比第一行和第三行，物距和像距刚好互换了位置。发光箭头的高度没变，像的高度却从箭头的一半变成了它的两倍。</p><p>现在选「u &lt; f」，把物距切到 7 cm。看下图，橙色箭头在透镜左侧，蓝色大箭头也出现在这一侧。穿过透镜的光线向外散开。沿着图中的虚线往回看，它们的反向延长线在蓝色箭头顶端相交。<strong>这时形成的是正立、放大的虚像</strong>，所以再怎么移动右侧的光屏，也接不到这个像。</p><p><img src="/2026/12/30/zhijing-lab/virtual.webp" alt="物距为 7 cm 时，光线的反向延长线在物体一侧相交，蓝色箭头表示虚像"></p><h2 id="同一张图，为什么两个圆都变黑了？"><a href="#同一张图，为什么两个圆都变黑了？" class="headerlink" title="同一张图，为什么两个圆都变黑了？"></a>同一张图，为什么两个圆都变黑了？</h2><p>在<a href="/zhijing/#/labs/window">数字模体实验</a>里，两个圆的原始灰度分别是 60 和 140。试着只改右边的两个滑块，每调一次就记一组数据。</p><ol><li><strong>窗位 100，窗宽 200</strong>。两个圆一深一浅，显示灰阶相差 102 级。</li><li><strong>把窗宽缩到 80</strong>。显示范围刚好从 60 到 140，左边的圆变成纯黑，右边变成纯白，灰阶差达到 255 级。</li><li><strong>保持窗宽 80，把窗位移到 220</strong>。显示范围变成 180 到 260，两个原始值都低于下限，两个圆就都变黑了。</li></ol><p><img src="/2026/12/30/zhijing-lab/probe.webp" alt="第二组参数下，原始灰度为 60 和 140 的两个圆分别显示为 0 和 255"></p><p>这时再看圆下方的数字，原始值一直没变。可以试着把窗位往回拖，先猜猜哪个圆会先亮起来，再用右侧的读数验证。</p><h2 id="把实验结果带走"><a href="#把实验结果带走" class="headerlink" title="把实验结果带走"></a>把实验结果带走</h2><p>在实验台下方可以比较多组读数，导出 CSV。想把试过的参数、观察到的现象和自己的解释放在一起，可以点「实验报告」，提交后在「我的学习」里打开报告，打印或另存为 PDF。</p><p>在线体验版的记录只保存在当前浏览器。换设备或清除站点数据前，记得先导出。教师复核可以在同一浏览器切换角色体验，AI 助教和自动批改暂未接入。</p><p><a href="/zhijing/#/labs">继续探索实验中心</a>　·　<a href="/zhijing/#/labs/orbit">试试卫星轨道实验</a></p>]]></content>
+      
+      
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>航空航天典型零部件电镀工艺虚拟仿真</title>
       <link href="/2026/11/18/%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%85%B8%E5%9E%8B%E9%9B%B6%E9%83%A8%E4%BB%B6%E7%94%B5%E9%95%80%E5%B7%A5%E8%89%BA%E8%99%9A%E6%8B%9F%E4%BB%BF%E7%9C%9F/"/>
       <url>/2026/11/18/%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%85%B8%E5%9E%8B%E9%9B%B6%E9%83%A8%E4%BB%B6%E7%94%B5%E9%95%80%E5%B7%A5%E8%89%BA%E8%99%9A%E6%8B%9F%E4%BB%BF%E7%9C%9F/</url>
@@ -43,11 +56,11 @@
     
     
     <entry>
-      <title>AR展示项目</title>
-      <link href="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/"/>
-      <url>/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/</url>
+      <title>作品展示</title>
+      <link href="/2024/03/06/%E4%BD%9C%E5%93%81%E9%93%BE%E6%8E%A5/"/>
+      <url>/2024/03/06/%E4%BD%9C%E5%93%81%E9%93%BE%E6%8E%A5/</url>
       
-        <content type="html"><![CDATA[<p>安卓APK下载：<a href="https://pan.baidu.com/s/1seyMnK0jVEzfR9c_wo0pCA?pwd=05sm">APK下载</a><br>模型示例图片：<img src="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/BaChongShenZi.png" alt="图片1"><br><img src="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/DiAoNa.png" alt="图片2"><br><img src="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/FeiXieEr.png" alt="图片3"><br><img src="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/TuoMa.png" alt="图片4"></p>]]></content>
+        <content type="html"><![CDATA[<p><a href="/zhijing/">知境实验室 · 虚拟仿真实验平台</a>　在线体验 100 个实验</p><p>视频合集项目：<a href="https://hyf1113.github.io/VideosCollections/">链接地址</a></p><p>AR展示项目：<a href="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/">链接地址</a></p><p>编辑器：<a href="/2024/03/07/%E7%BC%96%E8%BE%91%E5%99%A8/">链接地址</a></p><p>航空航天典型零部件电镀工艺虚拟仿真：<a href="/2026/11/18/%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%85%B8%E5%9E%8B%E9%9B%B6%E9%83%A8%E4%BB%B6%E7%94%B5%E9%95%80%E5%B7%A5%E8%89%BA%E8%99%9A%E6%8B%9F%E4%BB%BF%E7%9C%9F/">链接地址</a></p>]]></content>
       
       
       
@@ -56,11 +69,11 @@
     
     
     <entry>
-      <title>作品展示</title>
-      <link href="/2024/03/06/%E4%BD%9C%E5%93%81%E9%93%BE%E6%8E%A5/"/>
-      <url>/2024/03/06/%E4%BD%9C%E5%93%81%E9%93%BE%E6%8E%A5/</url>
+      <title>AR展示项目</title>
+      <link href="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/"/>
+      <url>/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/</url>
       
-        <content type="html"><![CDATA[<p><a href="/zhijing/">知境实验室 · 虚拟仿真实验平台</a>　在线体验 100 个实验</p><p>视频合集项目：<a href="https://hyf1113.github.io/VideosCollections/">链接地址</a></p><p>AR展示项目：<a href="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/">链接地址</a></p><p>编辑器：<a href="/2024/03/07/%E7%BC%96%E8%BE%91%E5%99%A8/">链接地址</a></p><p>航空航天典型零部件电镀工艺虚拟仿真：<a href="/2026/11/18/%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%85%B8%E5%9E%8B%E9%9B%B6%E9%83%A8%E4%BB%B6%E7%94%B5%E9%95%80%E5%B7%A5%E8%89%BA%E8%99%9A%E6%8B%9F%E4%BB%BF%E7%9C%9F/">链接地址</a></p>]]></content>
+        <content type="html"><![CDATA[<p>安卓APK下载：<a href="https://pan.baidu.com/s/1seyMnK0jVEzfR9c_wo0pCA?pwd=05sm">APK下载</a><br>模型示例图片：<img src="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/BaChongShenZi.png" alt="图片1"><br><img src="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/DiAoNa.png" alt="图片2"><br><img src="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/FeiXieEr.png" alt="图片3"><br><img src="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/TuoMa.png" alt="图片4"></p>]]></content>
       
       
       

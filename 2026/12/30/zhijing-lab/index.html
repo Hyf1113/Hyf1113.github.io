@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>知境实验室 · 虚拟仿真实验平台 | Hululu</title><meta name="author" content="Hululu"><meta name="copyright" content="Hululu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="在浏览器里移动光屏、调节图像灰阶，试试知境实验室的 100 个交互实验。文中附有实验入口和两组可以自己复现的测量。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="知境实验室 · 虚拟仿真实验平台">
+<meta property="og:url" content="https://hyf1113.github.io/2026/12/30/zhijing-lab/index.html">
+<meta property="og:site_name" content="Hululu">
+<meta property="og:description" content="在浏览器里移动光屏、调节图像灰阶，试试知境实验室的 100 个交互实验。文中附有实验入口和两组可以自己复现的测量。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://hyf1113.github.io/zhijing/images/optics.webp">
+<meta property="article:published_time" content="2026-12-29T18:27:00.000Z">
+<meta property="article:modified_time" content="2026-12-29T18:29:44.468Z">
+<meta property="article:author" content="Hululu">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://hyf1113.github.io/zhijing/images/optics.webp"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://hyf1113.github.io/2026/12/30/zhijing-lab/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体中文","cht_to_chs":"你已切换为简体中文","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '知境实验室 · 虚拟仿真实验平台',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-30 02:29:44'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+  window.addEventListener('load',() => { preloader.endLoading() })
+
+  if (false) {
+    document.addEventListener('pjax:send', () => { preloader.initLoading() })
+    document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 清单</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url('/zhijing/images/optics.webp')"><nav id="nav"><span id="blog-info"><a href="/" title="Hululu"><span class="site-name">Hululu</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 清单</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">知境实验室 · 虚拟仿真实验平台</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-29T18:27:00.000Z" title="发表于 2026-12-30 02:27:00">2026-12-30</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-29T18:29:44.468Z" title="更新于 2026-12-30 02:29:44">2026-12-30</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="知境实验室 · 虚拟仿真实验平台"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p>我把 <strong>100 个交互实验</strong>放进了浏览器。先试试这套三维光具座，看看凸透镜成的像为什么会从光屏上消失。</p>
+<p>在「知境实验室」里，你还可以改变卫星的轨道高度、控制机械臂，或者给一张灰度图调对比度。每次改变参数，都可以把读数留下来，和上一次的结果放在一起比较。</p>
+<p><strong><a href="/zhijing/">进入知境实验室</a></strong>　·　<a href="/zhijing/#/labs">浏览全部 100 个实验</a></p>
+<p>第一次体验时，点「登录 &#x2F; 注册」，选择「学生」再点「登录」即可，无需密码。下面两个实验都可以直接打开。</p>
+<h2 id="光屏上的箭头去了哪里？"><a href="#光屏上的箭头去了哪里？" class="headerlink" title="光屏上的箭头去了哪里？"></a>光屏上的箭头去了哪里？</h2><p>把发光箭头从离凸透镜 30 cm 的地方移到 15 cm，重新对焦，光屏上的像变大了。再把距离缩短到 7 cm，怎么移动光屏也找不到清晰的像。刚才那个像去了哪里？</p>
+<p>打开<a href="/zhijing/#/labs/optics">凸透镜成像实验</a>，点「开始实验」。这套用 Unity WebGL 制作的光具座上，透镜的焦距固定为 10 cm。拖动场景可以换个角度看光路，滑动下方的「光屏距离」可以前后移动光屏。</p>
+<p>先把物距设为 30 cm，试着让屏上的箭头变清晰。再点「辅助对焦」核对位置，点「记录本组数据」。依次换到 20 cm 和 15 cm，重复这两个动作。</p>
+<table>
+<thead>
+<tr>
+<th>物距</th>
+<th>对焦后的像距</th>
+<th>光屏上的像</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30 cm</td>
+<td>15 cm</td>
+<td>倒立、缩小</td>
+</tr>
+<tr>
+<td>20 cm</td>
+<td>20 cm</td>
+<td>倒立、等大</td>
+</tr>
+<tr>
+<td>15 cm</td>
+<td>30 cm</td>
+<td>倒立、放大</td>
+</tr>
+</tbody></table>
+<p>对比第一行和第三行，物距和像距刚好互换了位置。发光箭头的高度没变，像的高度却从箭头的一半变成了它的两倍。</p>
+<p>现在选「u &lt; f」，把物距切到 7 cm。看下图，橙色箭头在透镜左侧，蓝色大箭头也出现在这一侧。穿过透镜的光线向外散开。沿着图中的虚线往回看，它们的反向延长线在蓝色箭头顶端相交。<strong>这时形成的是正立、放大的虚像</strong>，所以再怎么移动右侧的光屏，也接不到这个像。</p>
+<p><img src="/2026/12/30/zhijing-lab/virtual.webp" alt="物距为 7 cm 时，光线的反向延长线在物体一侧相交，蓝色箭头表示虚像"></p>
+<h2 id="同一张图，为什么两个圆都变黑了？"><a href="#同一张图，为什么两个圆都变黑了？" class="headerlink" title="同一张图，为什么两个圆都变黑了？"></a>同一张图，为什么两个圆都变黑了？</h2><p>在<a href="/zhijing/#/labs/window">数字模体实验</a>里，两个圆的原始灰度分别是 60 和 140。试着只改右边的两个滑块，每调一次就记一组数据。</p>
+<ol>
+<li><strong>窗位 100，窗宽 200</strong>。两个圆一深一浅，显示灰阶相差 102 级。</li>
+<li><strong>把窗宽缩到 80</strong>。显示范围刚好从 60 到 140，左边的圆变成纯黑，右边变成纯白，灰阶差达到 255 级。</li>
+<li><strong>保持窗宽 80，把窗位移到 220</strong>。显示范围变成 180 到 260，两个原始值都低于下限，两个圆就都变黑了。</li>
+</ol>
+<p><img src="/2026/12/30/zhijing-lab/probe.webp" alt="第二组参数下，原始灰度为 60 和 140 的两个圆分别显示为 0 和 255"></p>
+<p>这时再看圆下方的数字，原始值一直没变。可以试着把窗位往回拖，先猜猜哪个圆会先亮起来，再用右侧的读数验证。</p>
+<h2 id="把实验结果带走"><a href="#把实验结果带走" class="headerlink" title="把实验结果带走"></a>把实验结果带走</h2><p>在实验台下方可以比较多组读数，导出 CSV。想把试过的参数、观察到的现象和自己的解释放在一起，可以点「实验报告」，提交后在「我的学习」里打开报告，打印或另存为 PDF。</p>
+<p>在线体验版的记录只保存在当前浏览器。换设备或清除站点数据前，记得先导出。教师复核可以在同一浏览器切换角色体验，AI 助教和自动批改暂未接入。</p>
+<p><a href="/zhijing/#/labs">继续探索实验中心</a>　·　<a href="/zhijing/#/labs/orbit">试试卫星轨道实验</a></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://hyf1113.github.io">Hululu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://hyf1113.github.io/2026/12/30/zhijing-lab/">https://hyf1113.github.io/2026/12/30/zhijing-lab/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://hyf1113.github.io" target="_blank">Hululu</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="/zhijing/images/optics.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/11/18/%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%85%B8%E5%9E%8B%E9%9B%B6%E9%83%A8%E4%BB%B6%E7%94%B5%E9%95%80%E5%B7%A5%E8%89%BA%E8%99%9A%E6%8B%9F%E4%BB%BF%E7%9C%9F/" title="航空航天典型零部件电镀工艺虚拟仿真"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">航空航天典型零部件电镀工艺虚拟仿真</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Hululu</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Hyf1113"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%89%E5%B1%8F%E4%B8%8A%E7%9A%84%E7%AE%AD%E5%A4%B4%E5%8E%BB%E4%BA%86%E5%93%AA%E9%87%8C%EF%BC%9F"><span class="toc-number">1.</span> <span class="toc-text">光屏上的箭头去了哪里？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8C%E4%B8%80%E5%BC%A0%E5%9B%BE%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%A4%E4%B8%AA%E5%9C%86%E9%83%BD%E5%8F%98%E9%BB%91%E4%BA%86%EF%BC%9F"><span class="toc-number">2.</span> <span class="toc-text">同一张图，为什么两个圆都变黑了？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%8A%E5%AE%9E%E9%AA%8C%E7%BB%93%E6%9E%9C%E5%B8%A6%E8%B5%B0"><span class="toc-number">3.</span> <span class="toc-text">把实验结果带走</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/30/zhijing-lab/" title="知境实验室 · 虚拟仿真实验平台"><img src="/zhijing/images/optics.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="知境实验室 · 虚拟仿真实验平台"/></a><div class="content"><a class="title" href="/2026/12/30/zhijing-lab/" title="知境实验室 · 虚拟仿真实验平台">知境实验室 · 虚拟仿真实验平台</a><time datetime="2026-12-29T18:27:00.000Z" title="发表于 2026-12-30 02:27:00">2026-12-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/18/%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%85%B8%E5%9E%8B%E9%9B%B6%E9%83%A8%E4%BB%B6%E7%94%B5%E9%95%80%E5%B7%A5%E8%89%BA%E8%99%9A%E6%8B%9F%E4%BB%BF%E7%9C%9F/" title="航空航天典型零部件电镀工艺虚拟仿真">航空航天典型零部件电镀工艺虚拟仿真</a><time datetime="2026-11-17T16:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/03/09/%E5%9C%A8RawImage%E4%B8%8A%E9%BC%A0%E6%A0%87%E7%82%B9%E5%9C%A8%E5%B1%8F%E5%B9%95%E4%B8%8A%E5%8F%91%E7%94%9F%E5%81%8F%E7%A7%BB%E7%9A%84%E9%97%AE%E9%A2%98/" title="在RawImage上鼠标点在屏幕上发生偏移的问题">在RawImage上鼠标点在屏幕上发生偏移的问题</a><time datetime="2024-03-08T16:00:00.000Z" title="发表于 2024-03-09 00:00:00">2024-03-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/03/07/%E7%BC%96%E8%BE%91%E5%99%A8/" title="编辑器">编辑器</a><time datetime="2024-03-06T16:00:00.000Z" title="发表于 2024-03-07 00:00:00">2024-03-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/03/06/%E4%BD%9C%E5%93%81%E9%93%BE%E6%8E%A5/" title="作品展示">作品展示</a><time datetime="2024-03-05T16:00:00.000Z" title="发表于 2024-03-06 00:00:00">2024-03-06</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2023 - 2026 By Hululu</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
