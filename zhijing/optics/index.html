@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>凸透镜成像 · 知境</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07121f;color:#e8f4ff;font:16px "Microsoft YaHei",sans-serif;overflow:hidden}
+canvas{width:100vw;height:100vh;outline:none;display:block}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(ellipse at 50% 50%,#122c46,#07121f)}
+#loading strong{font-size:24px}progress{appearance:none;width:260px;height:5px}progress::-webkit-progress-bar{background:#213c58}progress::-webkit-progress-value{background:#50cbff}
+small{color:#9abad9}dialog{background:#10243a;color:#f1f7ff;border:1px solid #274a68;border-radius:16px;width:min(500px,92vw);padding:22px}
+button,input{font:inherit;padding:11px;border:none;border-radius:6px}button{background:#2475f6;color:white;cursor:pointer}
+input{width:80%;margin-right:6px}#answer{white-space:pre-wrap;line-height:1.8;max-height:50vh;overflow:auto}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="0" aria-label="凸透镜光学实验台"></canvas>
+<div id="loading"><strong>正在准备光学仪器</strong><progress max="1" value="0"></progress><small>加载 Unity WebGL</small></div>
+<dialog id="tutor"><button style="float:right;background:#214561" onclick="this.parentNode.close()">关闭</button><h3>AI 实验助教</h3>
+<p id="answer">可以询问当前物距和成像规律。</p><form><input placeholder="输入光学问题" maxlength="400" required><button>发送</button></form></dialog>
+<script src="Build/WebGL.loader.js"></script>
+<script>
+const canvas=document.querySelector('canvas'),loading=document.getElementById('loading');
+const dialog=document.querySelector('dialog'),answer=document.getElementById('answer'),form=document.querySelector('form');
+let game,pending;
+const channel='zhijing.optics.v1';
+window.addEventListener('message', e=>{
+  if(e.source!==parent || e.origin!==location.origin || e.data?.channel!==channel ||
+     e.data.type!=='restore' || !Array.isArray(e.data.rows))return;
+  pending=e.data.rows;
+  if(game)game.SendMessage('OpticsLab','Restore',JSON.stringify({rows:pending}));
+});
+window.zhijingEmit=(type,payload)=>{
+  if(window===parent){
+    if(type==='ask')dialog.showModal();
+    if(type==='report')alert('请从知境平台的项目详情进入实验并填写报告。');
+    return;
+  }
+  parent.postMessage({channel,type,payload},location.origin);
+};
+form.onsubmit=e=>{
+  e.preventDefault();
+  answer.textContent='AI 服务暂未连接';
+};
+createUnityInstance(canvas,{
+  dataUrl:'Build/WebGL.data',frameworkUrl:'Build/WebGL.framework.js',codeUrl:'Build/WebGL.wasm',
+  streamingAssetsUrl:'StreamingAssets',companyName:'Zhijing',productName:'OpticsLab',productVersion:'1.0',
+  devicePixelRatio:Math.min(1.5,devicePixelRatio||1)
+},p=>{loading.querySelector('progress').value=p;loading.querySelector('small').textContent='加载 Unity WebGL   '+Math.round(p*100)+'%'}).then(instance=>{
+ game=instance;loading.remove();canvas.focus();
+ if(pending)game.SendMessage('OpticsLab','Restore',JSON.stringify({rows:pending}));
+}).catch(err=>{loading.innerText='实验加载失败，请检查 WebGL 2 支持并刷新。'+err});
+</script>
+</body></html>
