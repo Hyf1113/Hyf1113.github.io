@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091C2A">
+<title>智能制造单元中工业机器人运动学建模与末端定位虚拟仿真实验</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#091C2A;--mint:#5BF4CE;--line:#315062;--dim:#A3BDCC}
+body{margin:0;overflow:hidden;background:var(--bg);color:#F6FCFF;font:16px/1.65 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+canvas{display:block;width:100vw;height:100vh;height:100dvh;outline:none;touch-action:none}
+[hidden]{display:none!important}
+.startup{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#143b53 0%,#0a2032 46%,#040c17 96%);isolation:isolate;user-select:none}
+.startup:before{content:"";position:absolute;inset:0;background:linear-gradient(#78bfff0b 1px,transparent 1px),linear-gradient(90deg,#78bfff0b 1px,transparent 1px);background-size:4.2vmin 4.2vmin;mask-image:radial-gradient(black,transparent 72%);z-index:-1}
+.sheet{width:min(96vw,1600px);height:93vh;height:93dvh;position:relative;display:grid;place-items:center}
+.copy{position:absolute;inset:0;text-align:center;z-index:1}
+.station{position:absolute;left:50%;transform:translateX(-50%);top:0;display:flex;align-items:center;gap:1em;letter-spacing:.16em;color:#b5e2ec;font-weight:600;font-size:clamp(12px,1.9vmin,20px);white-space:nowrap}
+.station b{font:700 1em ui-monospace,monospace;border-left:1px solid #416672;padding-left:1em;letter-spacing:.11em}
+.station:before,.station:after{content:"";width:6vw;height:2px;transform:skew(-30deg);background:linear-gradient(90deg,transparent,#87d9fe)}
+.station:after{transform:scaleX(-1)}
+.logo{width:1.45em;height:1.45em}
+h1{font-size:clamp(16px,min(3.35vw,4vh),52px);line-height:1.36;letter-spacing:.05em;margin:4.7vh 0 0;font-weight:800;font-style:italic}
+h1 br{display:none}
+h1 span{display:block;font-size:.57em;font-style:normal;font-weight:600;letter-spacing:.55em;color:#ffb64b;margin-top:.5em}
+.load{position:absolute;left:50%;transform:translateX(-50%);bottom:4vh;width:min(60vw,690px)}
+.load:after{content:"";display:block;border:1px solid #447391;border-top:0;height:4px;margin-top:3px;width:95%;margin-inline:auto}
+.readout{display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(12px,2vh,18px);color:#d3eaf8}
+output{color:#ffb44c;font:600 1.5em ui-monospace,Consolas,monospace}
+progress{appearance:none;display:block;width:100%;height:12px;border:0;background:#244457;margin-top:.66em;transform:skewX(-25deg);color:#ffae43;mask-image:repeating-linear-gradient(to right,black 0 15px,transparent 15px 19px)}
+progress::-webkit-progress-bar{background:#203a50}progress::-webkit-progress-value{background:linear-gradient(#ffcd6e,#e9821c)}progress::-moz-progress-bar{background:#ffae43}
+.error{color:#FDD4B0;font-size:clamp(12px,1.2vw,17px)}
+.plan{height:min(58vh,74vw);max-width:96%;filter:drop-shadow(0 10px 18px #010c1999)}
+@keyframes sweep{to{stroke-dashoffset:-175}}
+.plan circle[r="244"]{animation:sweep 5s infinite linear;stroke:#69d7ff}
+.pulsing{transform-origin:413px 155px;animation:pulse 2s infinite ease-out}
+@keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulsing{animation:none}}
+button{font:inherit;font-size:.95em;font-weight:600;cursor:pointer;color:#092436;background:var(--mint);padding:.63em 1.5em;border:1px solid transparent;border-radius:7px}
+button.alt{color:#E8F7FF;background:#183547;border-color:var(--line)}
+button:hover{filter:brightness(1.1)}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+dialog{width:min(620px,92vw);max-height:93vh;background:#0E283A;border:1px solid #36606F;color:#F5FAFF;padding:clamp(16px,3vw,32px);border-radius:16px;box-shadow:0 20px 95px #020C18A0}
+dialog::backdrop{background:#03111DD9}
+h2{font-size:1.4em;margin:0}
+dialog p{color:#C6DCE7;font-size:.92em;margin:10px 0 17px}
+textarea{width:100%;font:inherit;resize:vertical;background:#081F2D;border:1px solid #406676;color:#F5FAFF;border-radius:7px;padding:12px 16px;min-height:64px;height:min(31vh,260px);display:block}
+.controls{display:flex;gap:12px;justify-content:flex-end;align-items:center;margin-top:18px;flex-wrap:wrap}
+.controls span{font-size:.84em;color:#A9CBD6;margin-right:auto}
+@media(max-aspect-ratio:1/1){h1{font-size:min(6vw,4vh);margin-top:7vh}h1 br{display:block}.load{width:80vw}.plan{margin-top:6vh;height:min(46vh,79vw)}}
+dialog{background:linear-gradient(120deg,#18364b,#071724 30%,#0e283a);border:3px solid #81a6ba;outline:5px solid #172232;clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px);border-radius:0}
+h2{color:#e5f7ff;border-bottom:1px solid #4681a5;padding-bottom:10px}
+button,textarea{border-radius:0}button{background:linear-gradient(#ffbf58,#ff8f23);color:#1b1720;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+@media(max-height:360px){h1,.station{display:none}.plan{height:52vh;margin-bottom:15vh}.load{bottom:0}}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="0" aria-label="工业机器人实训车间"></canvas>
+<main id="loading" class="startup">
+  <section class="sheet">
+    <div class="copy">
+      <div class="station">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M20 2 36 11V29L20 38 4 29V11Z M4 11 20 21 36 11 M20 21V38"/><path fill="#FF9C45" d="M20 9 28 13.5 20 18 12 13.5Z"/></svg>
+        知境实验室 <b>CELL B</b>
+      </div>
+      <h1>智能制造单元中工业机器人<br>运动学建模与末端定位<span>虚拟仿真实验</span></h1>
+      <div class="load">
+        <div class="readout"><span id="phase" role="status">正在准备实验环境</span><output id="percent">0%</output></div>
+        <progress id="progress" value="0" max="1" aria-label="实验载入进度"></progress>
+        <p id="reason" class="error" hidden></p>
+        <button type="button" id="retry" hidden>重新加载</button>
+      </div>
+    </div>
+    <svg class="plan" viewBox="0 0 560 550" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.1" fill="#86CCCF" opacity=".35"/></pattern>
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#CDE4ED"/><stop offset="1" stop-color="#85ADBE"/></linearGradient>
+        <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFB866"/><stop offset="1" stop-color="#EB702D"/></linearGradient>
+      </defs>
+      <circle cx="271" cy="280" r="226" fill="url(#dots)" stroke="#79CDC9" stroke-opacity=".25"/>
+      <g stroke="#78B9C4" stroke-opacity=".6">
+        <path d="M22 280H528M271 31V528M55 387H503M413 387V96" stroke-dasharray="5 7"/>
+        <circle cx="271" cy="280" r="244" stroke-dasharray="1 12.48" stroke-width="5"/>
+        <circle cx="179" cy="387" r="120" stroke-dasharray="3 7"/>
+        <path d="M179 115V72M413 115V72M179 82H413M440 155H480M440 387H480M470 155V387"/>
+        <path d="M170 91L188 73M404 91L422 73M461 164L479 146M461 396L479 378" stroke-width="2"/>
+      </g>
+      <g fill="#9EC7D6" font-family="Consolas,monospace" font-size="15" letter-spacing="1">
+        <text x="261" y="68">120 mm</text><text x="480" y="277">90 mm</text><text x="106" y="451">J1</text><text x="224" y="167">J2</text>
+      </g>
+      <circle cx="179" cy="387" r="73" stroke="#6890A2" stroke-width="2" fill="#193A49"/>
+      <circle cx="179" cy="387" r="62" stroke="#91B9C7" stroke-dasharray="2 7.74" stroke-width="5"/>
+      <path d="M179 387 232 231" stroke="#123242" stroke-width="105" stroke-linecap="round"/>
+      <path d="M179 387 232 231" stroke="url(#metal)" stroke-width="93" stroke-linecap="round"/>
+      <path d="M179 387 232 231" stroke="#618C9D" stroke-width="42" stroke-linecap="round"/>
+      <path d="M179 387 232 231" stroke="#294958" stroke-width="32" stroke-linecap="round"/>
+      <path d="M232 231 413 155" stroke="#19394B" stroke-width="80" stroke-linecap="round"/>
+      <path d="M232 231 413 155" stroke="url(#orange)" stroke-width="70" stroke-linecap="round"/>
+      <path d="M281 211 364 176" stroke="#C05B22" stroke-width="17" stroke-linecap="round"/>
+      <path d="M281 211 364 176" stroke="#FFCC8F" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#142F3F" stroke="#D5ECF4" stroke-width="5">
+        <circle cx="179" cy="387" r="39"/><circle cx="232" cy="231" r="33"/>
+      </g>
+      <g fill="#426574" stroke="#779CA9" stroke-width="2">
+        <circle cx="179" cy="387" r="24"/><circle cx="232" cy="231" r="19"/>
+      </g>
+      <g fill="#FFD8A8"><circle cx="179" cy="387" r="6"/><circle cx="232" cy="231" r="6"/></g>
+      <g stroke="#5BF4CE" stroke-width="2">
+        <circle cx="413" cy="155" r="31" fill="#0E2A3C"/><circle cx="413" cy="155" r="14"/>
+        <circle cx="413" cy="155" r="33" class="pulsing"/>
+        <path d="M413 108V145M413 165V202M366 155H403M423 155H460"/>
+      </g>
+      <text x="264" y="434" fill="#5BF4CE" font-family="Consolas,monospace" font-size="16" letter-spacing="1.8">B  (120, 90)</text>
+    </svg>
+  </section>
+</main>
+<dialog id="cell-writer" aria-labelledby="edit-title" aria-describedby="edit-help">
+  <h2 id="edit-title">实验报告</h2>
+  <p id="edit-help"></p>
+  <textarea id="entry" aria-label="报告内容" spellcheck="false" autofocus></textarea>
+  <div class="controls"><span id="count"></span><button type="button" class="alt" id="cancel">取消</button><button type="button" id="confirm">保存</button></div>
+</dialog>
+<script>
+(function(){
+  'use strict';
+  const el=id=>document.getElementById(id);
+  const canvas=el('unity-canvas'),dialog=el('cell-writer'),box=el('entry'),meter=el('progress');
+  const ok=el('confirm'),cancel=el('cancel'),counter=el('count');
+  let original='',exporting=false,composing=false;
+  window.cellInstance=null;
+  document.addEventListener('contextmenu',ev=>ev.preventDefault());
+  const restore=()=>canvas.focus({preventScroll:true});
+  function count(){counter.textContent=exporting?'':Array.from(box.value).length+' 字'}
+  function close(accept){
+    if(!dialog.open)return;
+    const text=accept?box.value:original;
+    dialog.close();
+    try{
+      if(!exporting && window.cellInstance)window.cellInstance.SendMessage('RobotLab','ReceiveReport',text);
+    }finally{box.value='';original='';restore()}
+  }
+  window.cellEditor=function(value,file){
+    if(dialog.open)return;
+    original=value;exporting=!!file;composing=false;
+    el('edit-title').textContent=file||'实验报告';
+    el('edit-help').textContent=file?'如果内嵌页面限制文件下载，请复制下方内容并保存为 UTF-8 文本。':'结合记录的偏差与关节角解释结果，指出模型的适用范围。';
+    ok.textContent=file?'复制内容':'保存';cancel.textContent=file?'关闭':'取消';
+    box.readOnly=exporting;box.value=value;count();dialog.showModal();box.focus();
+    if(exporting)box.select();else box.setSelectionRange(box.value.length,box.value.length);
+  };
+  box.oninput=count;
+  box.oncompositionstart=()=>{composing=true};
+  box.oncompositionend=()=>{composing=false};
+  for(const type of ['keydown','keyup','keypress'])window.addEventListener(type,ev=>{
+    if(!dialog.open)return;
+    ev.stopImmediatePropagation();
+    if(type==='keydown' && !composing && !ev.isComposing && ev.key==='Enter' && (ev.ctrlKey||ev.metaKey)){
+      ev.preventDefault();ok.click();
+    }
+  },true);
+  dialog.oncancel=event=>{event.preventDefault();if(!composing)close(false)};
+  cancel.onclick=()=>close(false);
+  ok.onclick=async()=>{
+    if(!exporting){close(true);return}
+    box.focus();box.select();
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText)await navigator.clipboard.writeText(box.value);
+      else if(!document.execCommand('copy'))throw new Error();
+      counter.textContent='已复制';
+    }catch(e){counter.textContent='按 Ctrl+C 复制'}
+  };
+  function fail(reason,error){
+    el('phase').textContent='实验启动失败';
+    el('reason').textContent=reason;
+    el('reason').hidden=false;
+    el('retry').hidden=false;
+    el('percent').hidden=true;
+    meter.hidden=true;
+    if(error)console.error(error);
+  }
+  el('retry').onclick=()=>location.reload();
+  function update(value){
+    if(!Number.isFinite(value))return;
+    meter.value=Math.max(0,Math.min(1,value));
+    el('percent').textContent=Math.floor(meter.value*100)+'%';
+    el('phase').textContent=value>=1?'正在启动三维车间':'正在加载车间与实验设备';
+  }
+  const script=document.createElement('script');
+  script.src='Build/IndustrialRobotKinematicsLab-WebGL.loader.js';
+  script.onerror=()=>fail('未能载入启动文件，请检查网络连接后重试。');
+  script.onload=async()=>{
+    try{
+      const area=Math.max(1,innerWidth*innerHeight);
+      window.cellInstance=await createUnityInstance(canvas,{
+        dataUrl:'Build/IndustrialRobotKinematicsLab-WebGL.data.unityweb',
+        frameworkUrl:'Build/IndustrialRobotKinematicsLab-WebGL.framework.js.unityweb',
+        codeUrl:'Build/IndustrialRobotKinematicsLab-WebGL.wasm.unityweb',
+        streamingAssetsUrl:'StreamingAssets',
+        companyName:'Zhijing',productName:'IndustrialRobotKinematicsLab',productVersion:'1.0',
+        devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5,Math.max(.65,Math.sqrt(2560000/area)))
+      },update);
+      el('loading').remove();
+      if(window.parent===window)restore();
+    }catch(e){fail('请检查网络、浏览器 WebGL 2 支持与硬件加速，再重新加载。',e)}
+  };
+  document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>

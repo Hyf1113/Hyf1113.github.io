@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>工业机器人运动学建模与末端定位 · 虚拟仿真实验 | Hululu</title><meta name="author" content="Hululu"><meta name="copyright" content="Hululu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="走进三维车间，操作 B 站的两关节机械臂。把肘关节从 88° 调到 89°，看看探针能不能进入 2 毫米的容差范围。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="工业机器人运动学建模与末端定位 · 虚拟仿真实验">
+<meta property="og:url" content="https://hyf1113.github.io/2026/12/31/robot-lab/index.html">
+<meta property="og:site_name" content="Hululu">
+<meta property="og:description" content="走进三维车间，操作 B 站的两关节机械臂。把肘关节从 88° 调到 89°，看看探针能不能进入 2 毫米的容差范围。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://hyf1113.github.io/2026/12/31/robot-lab/bench.webp">
+<meta property="article:published_time" content="2026-12-30T18:39:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T18:40:13.523Z">
+<meta property="article:author" content="Hululu">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://hyf1113.github.io/2026/12/31/robot-lab/bench.webp"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://hyf1113.github.io/2026/12/31/robot-lab/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"你已切换为繁体中文","cht_to_chs":"你已切换为简体中文","day_to_night":"你已切换为深色模式","night_to_day":"你已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '工业机器人运动学建模与末端定位 · 虚拟仿真实验',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-31 02:40:13'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 6.3.0"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+  window.addEventListener('load',() => { preloader.endLoading() })
+
+  if (false) {
+    document.addEventListener('pjax:send', () => { preloader.initLoading() })
+    document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">7</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 清单</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url('/2026/12/31/robot-lab/bench.webp')"><nav id="nav"><span id="blog-info"><a href="/" title="Hululu"><span class="site-name">Hululu</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page group" href="javascript:void(0);"><i class="fa-fw fas fa-list"></i><span> 清单</span><i class="fas fa-chevron-down"></i></a><ul class="menus_item_child"><li><a class="site-page child" href="/music/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">工业机器人运动学建模与末端定位 · 虚拟仿真实验</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-30T18:39:00.000Z" title="发表于 2026-12-31 02:39:00">2026-12-31</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-30T18:40:13.523Z" title="更新于 2026-12-31 02:40:13">2026-12-31</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="工业机器人运动学建模与末端定位 · 虚拟仿真实验"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p>肘关节只差 <strong>1°</strong>，机械臂的探针还对得准检测孔吗？在这个实验里，你可以先猜一下，再拿起示教器，用实测数据检验自己的判断。</p>
+<p><strong><a href="/robot-lab/">进入三维车间，开始实验</a></strong></p>
+<p>建议在电脑上用支持 WebGL 2 的浏览器打开，首次加载约 48 MB。想跟着下面的步骤操作，请选「开始练习」。熟悉流程后，可以试试 35 分钟的限时考核。</p>
+<h2 id="先找到-B-站"><a href="#先找到-B-站" class="headerlink" title="先找到 B 站"></a>先找到 B 站</h2><p>接下工单，沿着车间地面的通道走向 B 站。用 <strong>WASD</strong> 行走，按住 <strong>Shift</strong> 跑步，拖动鼠标右键环顾四周。按 <strong>V</strong> 切换第一、第三人称，按 <strong>F</strong> 可以自由漫游。想直接操作机械臂，点右下角的「直达 B 站」。</p>
+<p><img src="/2026/12/31/robot-lab/workshop.webp" alt="操作员经过车间通道，左下角小地图标出 B 站的位置"></p>
+<p>这次我重新绑定了操作员的骨骼，将真人动作捕捉数据做成了 15 段动画。试着跑几步再松开方向键，看看人物怎样减速收步。换个方向起步时，还能看到转身时双脚的交替支撑。车间和设备也换上了 PBR 材质，转动视角可以观察金属表面和喷漆外壳的反光。</p>
+<h2 id="让探针对准检测孔"><a href="#让探针对准检测孔" class="headerlink" title="让探针对准检测孔"></a>让探针对准检测孔</h2><p>进入工位，先认出基座、肩关节、肘关节和探针。接着以肩关节中心为原点，量出两段杆长。给定一组关节角，先预测探针会落在哪里，再让机械臂运动，核对预测值和实际读数。</p>
+<p>到「末端定位」这一步，问题反过来了。已知检测孔的中心在 <strong>(120, 90) mm</strong>，两个关节各要转多少度？用右侧示教器调整角度，观察探针和目标之间的距离。偏差不超过 <strong>2 mm</strong>，并保持静止 <strong>1 秒</strong>，就可以确认定位。</p>
+<p><img src="/2026/12/31/robot-lab/position.webp" alt="在示教器上调节肩角和肘角，观察机械臂末端坐标与定位偏差"></p>
+<h2 id="差一度，差多远？"><a href="#差一度，差多远？" class="headerlink" title="差一度，差多远？"></a>差一度，差多远？</h2><p>到了「偏差分析」，固定肩角为 0°，只改变肘角。每调一次，记录一次偏差。打开「数据图表」，左边是探针走过的圆弧，右边是每次测量的定位偏差。</p>
+<p><img src="/2026/12/31/robot-lab/error.webp" alt="肘角为 85°、88°、89° 和 90° 时，定位偏差逐步减小，虚线标出 2 mm 的容差"></p>
+<p>肘角为 <strong>88°</strong> 时，探针偏离孔心 <strong>3.14 mm</strong>。调到 <strong>89°</strong>，偏差降到 <strong>1.57 mm</strong>，刚好进入容差范围。这里的关键是肘关节到探针的距离有 90 mm。转过 1° 时，探针沿圆弧走了约 1.57 mm，这么小的角度下，弧长和两点间的直线距离几乎相等。</p>
+<p>最后可以用自己的数据答题、写结论。交卷前可导出 CSV 数据，交卷后可下载 TXT 报告。进度保存在当前浏览器中，换设备前记得导出。</p>
+<p><a href="/robot-lab/">开始练习或考核</a>　·　<a href="/2024/03/06/%E4%BD%9C%E5%93%81%E9%93%BE%E6%8E%A5/">查看更多作品</a></p>
+<p>操作员动作取自 RAI Institute 与 Boston Dynamics 的 <a target="_blank" rel="noopener" href="https://github.com/rai-opensource/hold">HOLD 动捕数据集</a>，依据 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用，经过裁剪、重定向、镜像和步态调整。<a href="/robot-lab/StreamingAssets/Motion-Credits.txt">动作来源及处理说明</a></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://hyf1113.github.io">Hululu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://hyf1113.github.io/2026/12/31/robot-lab/">https://hyf1113.github.io/2026/12/31/robot-lab/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://hyf1113.github.io" target="_blank">Hululu</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="/2026/12/31/robot-lab/bench.webp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/12/30/zhijing-lab/" title="知境实验室 · 虚拟仿真实验平台"><img class="cover" src="/zhijing/images/optics.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">知境实验室 · 虚拟仿真实验平台</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">Hululu</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">7</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Hyf1113"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E6%89%BE%E5%88%B0-B-%E7%AB%99"><span class="toc-number">1.</span> <span class="toc-text">先找到 B 站</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%A9%E6%8E%A2%E9%92%88%E5%AF%B9%E5%87%86%E6%A3%80%E6%B5%8B%E5%AD%94"><span class="toc-number">2.</span> <span class="toc-text">让探针对准检测孔</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B7%AE%E4%B8%80%E5%BA%A6%EF%BC%8C%E5%B7%AE%E5%A4%9A%E8%BF%9C%EF%BC%9F"><span class="toc-number">3.</span> <span class="toc-text">差一度，差多远？</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/31/robot-lab/" title="工业机器人运动学建模与末端定位 · 虚拟仿真实验"><img src="/2026/12/31/robot-lab/bench.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="工业机器人运动学建模与末端定位 · 虚拟仿真实验"/></a><div class="content"><a class="title" href="/2026/12/31/robot-lab/" title="工业机器人运动学建模与末端定位 · 虚拟仿真实验">工业机器人运动学建模与末端定位 · 虚拟仿真实验</a><time datetime="2026-12-30T18:39:00.000Z" title="发表于 2026-12-31 02:39:00">2026-12-31</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/30/zhijing-lab/" title="知境实验室 · 虚拟仿真实验平台"><img src="/zhijing/images/optics.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="知境实验室 · 虚拟仿真实验平台"/></a><div class="content"><a class="title" href="/2026/12/30/zhijing-lab/" title="知境实验室 · 虚拟仿真实验平台">知境实验室 · 虚拟仿真实验平台</a><time datetime="2026-12-29T18:27:00.000Z" title="发表于 2026-12-30 02:27:00">2026-12-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/18/%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%85%B8%E5%9E%8B%E9%9B%B6%E9%83%A8%E4%BB%B6%E7%94%B5%E9%95%80%E5%B7%A5%E8%89%BA%E8%99%9A%E6%8B%9F%E4%BB%BF%E7%9C%9F/" title="航空航天典型零部件电镀工艺虚拟仿真">航空航天典型零部件电镀工艺虚拟仿真</a><time datetime="2026-11-17T16:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/03/09/%E5%9C%A8RawImage%E4%B8%8A%E9%BC%A0%E6%A0%87%E7%82%B9%E5%9C%A8%E5%B1%8F%E5%B9%95%E4%B8%8A%E5%8F%91%E7%94%9F%E5%81%8F%E7%A7%BB%E7%9A%84%E9%97%AE%E9%A2%98/" title="在RawImage上鼠标点在屏幕上发生偏移的问题">在RawImage上鼠标点在屏幕上发生偏移的问题</a><time datetime="2024-03-08T16:00:00.000Z" title="发表于 2024-03-09 00:00:00">2024-03-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2024/03/07/%E7%BC%96%E8%BE%91%E5%99%A8/" title="编辑器">编辑器</a><time datetime="2024-03-06T16:00:00.000Z" title="发表于 2024-03-07 00:00:00">2024-03-07</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2023 - 2026 By Hululu</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

@@ -4,6 +4,19 @@
   
     
     <entry>
+      <title>工业机器人运动学建模与末端定位 · 虚拟仿真实验</title>
+      <link href="/2026/12/31/robot-lab/"/>
+      <url>/2026/12/31/robot-lab/</url>
+      
+        <content type="html"><![CDATA[<p>肘关节只差 <strong>1°</strong>，机械臂的探针还对得准检测孔吗？在这个实验里，你可以先猜一下，再拿起示教器，用实测数据检验自己的判断。</p><p><strong><a href="/robot-lab/">进入三维车间，开始实验</a></strong></p><p>建议在电脑上用支持 WebGL 2 的浏览器打开，首次加载约 48 MB。想跟着下面的步骤操作，请选「开始练习」。熟悉流程后，可以试试 35 分钟的限时考核。</p><h2 id="先找到-B-站"><a href="#先找到-B-站" class="headerlink" title="先找到 B 站"></a>先找到 B 站</h2><p>接下工单，沿着车间地面的通道走向 B 站。用 <strong>WASD</strong> 行走，按住 <strong>Shift</strong> 跑步，拖动鼠标右键环顾四周。按 <strong>V</strong> 切换第一、第三人称，按 <strong>F</strong> 可以自由漫游。想直接操作机械臂，点右下角的「直达 B 站」。</p><p><img src="/2026/12/31/robot-lab/workshop.webp" alt="操作员经过车间通道，左下角小地图标出 B 站的位置"></p><p>这次我重新绑定了操作员的骨骼，将真人动作捕捉数据做成了 15 段动画。试着跑几步再松开方向键，看看人物怎样减速收步。换个方向起步时，还能看到转身时双脚的交替支撑。车间和设备也换上了 PBR 材质，转动视角可以观察金属表面和喷漆外壳的反光。</p><h2 id="让探针对准检测孔"><a href="#让探针对准检测孔" class="headerlink" title="让探针对准检测孔"></a>让探针对准检测孔</h2><p>进入工位，先认出基座、肩关节、肘关节和探针。接着以肩关节中心为原点，量出两段杆长。给定一组关节角，先预测探针会落在哪里，再让机械臂运动，核对预测值和实际读数。</p><p>到「末端定位」这一步，问题反过来了。已知检测孔的中心在 <strong>(120, 90) mm</strong>，两个关节各要转多少度？用右侧示教器调整角度，观察探针和目标之间的距离。偏差不超过 <strong>2 mm</strong>，并保持静止 <strong>1 秒</strong>，就可以确认定位。</p><p><img src="/2026/12/31/robot-lab/position.webp" alt="在示教器上调节肩角和肘角，观察机械臂末端坐标与定位偏差"></p><h2 id="差一度，差多远？"><a href="#差一度，差多远？" class="headerlink" title="差一度，差多远？"></a>差一度，差多远？</h2><p>到了「偏差分析」，固定肩角为 0°，只改变肘角。每调一次，记录一次偏差。打开「数据图表」，左边是探针走过的圆弧，右边是每次测量的定位偏差。</p><p><img src="/2026/12/31/robot-lab/error.webp" alt="肘角为 85°、88°、89° 和 90° 时，定位偏差逐步减小，虚线标出 2 mm 的容差"></p><p>肘角为 <strong>88°</strong> 时，探针偏离孔心 <strong>3.14 mm</strong>。调到 <strong>89°</strong>，偏差降到 <strong>1.57 mm</strong>，刚好进入容差范围。这里的关键是肘关节到探针的距离有 90 mm。转过 1° 时，探针沿圆弧走了约 1.57 mm，这么小的角度下，弧长和两点间的直线距离几乎相等。</p><p>最后可以用自己的数据答题、写结论。交卷前可导出 CSV 数据，交卷后可下载 TXT 报告。进度保存在当前浏览器中，换设备前记得导出。</p><p><a href="/robot-lab/">开始练习或考核</a>　·　<a href="/2024/03/06/%E4%BD%9C%E5%93%81%E9%93%BE%E6%8E%A5/">查看更多作品</a></p><p>操作员动作取自 RAI Institute 与 Boston Dynamics 的 <a href="https://github.com/rai-opensource/hold">HOLD 动捕数据集</a>，依据 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用，经过裁剪、重定向、镜像和步态调整。<a href="/robot-lab/StreamingAssets/Motion-Credits.txt">动作来源及处理说明</a></p>]]></content>
+      
+      
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>知境实验室 · 虚拟仿真实验平台</title>
       <link href="/2026/12/30/zhijing-lab/"/>
       <url>/2026/12/30/zhijing-lab/</url>
@@ -60,7 +73,7 @@
       <link href="/2024/03/06/%E4%BD%9C%E5%93%81%E9%93%BE%E6%8E%A5/"/>
       <url>/2024/03/06/%E4%BD%9C%E5%93%81%E9%93%BE%E6%8E%A5/</url>
       
-        <content type="html"><![CDATA[<p><a href="/zhijing/">知境实验室 · 虚拟仿真实验平台</a>　在线体验 100 个实验</p><p>视频合集项目：<a href="https://hyf1113.github.io/VideosCollections/">链接地址</a></p><p>AR展示项目：<a href="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/">链接地址</a></p><p>编辑器：<a href="/2024/03/07/%E7%BC%96%E8%BE%91%E5%99%A8/">链接地址</a></p><p>航空航天典型零部件电镀工艺虚拟仿真：<a href="/2026/11/18/%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%85%B8%E5%9E%8B%E9%9B%B6%E9%83%A8%E4%BB%B6%E7%94%B5%E9%95%80%E5%B7%A5%E8%89%BA%E8%99%9A%E6%8B%9F%E4%BB%BF%E7%9C%9F/">链接地址</a></p>]]></content>
+        <content type="html"><![CDATA[<p><a href="/robot-lab/">工业机器人运动学建模与末端定位</a>　在线实验 · <a href="/2026/12/31/robot-lab/">图文介绍</a></p><p><a href="/zhijing/">知境实验室 · 虚拟仿真实验平台</a>　在线体验 100 个实验</p><p>视频合集项目：<a href="https://hyf1113.github.io/VideosCollections/">链接地址</a></p><p>AR展示项目：<a href="/2024/03/06/AR%E5%B1%95%E7%A4%BA%E9%A1%B9%E7%9B%AE/">链接地址</a></p><p>编辑器：<a href="/2024/03/07/%E7%BC%96%E8%BE%91%E5%99%A8/">链接地址</a></p><p>航空航天典型零部件电镀工艺虚拟仿真：<a href="/2026/11/18/%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E5%85%B8%E5%9E%8B%E9%9B%B6%E9%83%A8%E4%BB%B6%E7%94%B5%E9%95%80%E5%B7%A5%E8%89%BA%E8%99%9A%E6%8B%9F%E4%BB%BF%E7%9C%9F/">链接地址</a></p>]]></content>
       
       
       

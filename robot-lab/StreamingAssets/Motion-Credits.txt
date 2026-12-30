@@ -1,0 +1,17 @@
+Operator locomotion / 工业机器人运动学实验员动作
+
+Human motion capture from HOLD by RAI Institute and Boston Dynamics.
+Source https://github.com/rai-opensource/hold
+License Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Original BVH recordings (100 percent scale)
+https://github.com/rai-opensource/hold/blob/main/data/bvh/100_percent_scale/S0_normal_walk_0.bvh
+https://github.com/rai-opensource/hold/blob/main/data/bvh/100_percent_scale/s0_jog_000.bvh
+
+HOLD publishes optically captured and post-processed motion. This adaptation
+extracts segments, filters and retimes samples, applies axis conversion, 
+mirroring, retargeting, loop blending and boot contact adjustments for a 
+21-bone technician. Original forward displacement and turn headings are
+separated from the joint curves so that the controller can handle collisions.
+See ModelSources/Motion/Clips.json for ranges. This notice applies to motion
+data only. No endorsement by the capture providers is implied.
